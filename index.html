@@ -155,10 +155,9 @@ window.dash = (() => {
   </div>
 
   <div class="card section" id="partners-card" data-embeddable>
-    <h2 id="partners-h">Partner capital: book vs slip</h2>
-    <p class="cap">Bars show what the cash book records from each partner. The tick shows the figure on the handwritten partner slip.</p>
-    <div class="legend"><span><i class="sw" data-sw="0"></i>In the cash book</span><span><i class="sw" style="background:var(--color-fg)"></i>On the slip</span><span><i class="sw" style="background:var(--color-warn)"></i>Does not match</span></div>
-    <div class="chart" data-draw="partners" data-source="partners"></div>
+    <h2 id="partners-h">Partner shares (slip, 1.0 = ₹1 crore)</h2>
+    <p class="cap">Bars show each partner's figure on the handwritten slip. Point at a bar to see what the cash book records from them.</p>
+        <div class="chart" data-draw="partners" data-source="partners"></div>
   </div>
 
   <div class="card section" id="checks-card">
@@ -288,13 +287,13 @@ dash.calc('payees', {
 });
 dash.calc('partners', {
   inputs: ['rows', 'slip'], title: 'Partner capital vs slip',
-  description: 'Money received from each partner in the cash book, beside the figure on the handwritten slip (1.0 = 10 lakh).',
+  description: 'Each partner\'s figure on the handwritten slip (1.0 = 1 crore), beside the money received from them in the cash book.',
   fn: (rows, slip) => slip.map((s) => {
     const partner = s['Partner'];
-    const slipAmt = Math.round(LL.num(s[Object.keys(s).find((k) => k.toLowerCase().startsWith('slip'))]) * 1e6);
+    const slipAmt = Math.round(LL.num(s[Object.keys(s).find((k) => k.toLowerCase().startsWith('slip'))]) * 1e7);
     const book = d3.sum(rows.filter((r) => r.party === partner), (r) => r.received);
     return { partner, book, slip: slipAmt, diff: book - slipAmt };
-  }).sort((a, b) => b.book - a.book)
+  }).sort((a, b) => b.slip - a.slip)
 });
 dash.calc('checks', {
   inputs: ['rows'], title: 'Entries with notes',
@@ -406,11 +405,9 @@ dash.draw('payees', (el) => {
 });
 dash.draw('partners', (el) => {
   if (!state(el, 'partners')) return;
-  hbars(el, dash.data('partners').data, (d) => d.partner, (d) => d.book, {
-    aria: 'Bar chart of each partner\'s capital in the cash book, with the slip figure marked',
-    mark: (d) => d.slip,
-    color: (d) => Math.abs(d.diff) > 1000 ? 'var(--color-warn)' : dash.colors[0],
-    tipLines: (d) => ['Cash book ' + LL.inr(d.book), 'Slip ' + LL.inr(d.slip), Math.abs(d.diff) > 1000 ? 'Difference ' + LL.inr(d.diff) : 'Matches the slip'],
+  hbars(el, dash.data('partners').data, (d) => d.partner, (d) => d.slip, {
+    aria: 'Bar chart of each partner\'s figure on the slip, in rupees',
+    tipLines: (d) => ['Slip ' + LL.inr(d.slip), 'Cash book ' + LL.inr(d.book), d.book ? 'Slip is ' + (d.slip / d.book).toFixed(2) + '× the cash book' : 'Nothing in the cash book'],
   });
 });
 

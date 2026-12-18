@@ -288,7 +288,7 @@ Page,Date,Particulars (as written),Party,Received (₹),Paid (₹),Running cash 
 16,2026-10-16,Veeresh,Other,0,5000,750915,,Expenses
 16,2026-10-17,Srisailam,Srisailam (misc),0,5000,745915,,Expenses
 16,2026-10-19,Narayana,Narayana,0,5000,740915,,Expenses
-16,2026-10-19,Babji (HMDA) & pipes,Babji (HMDA pass-through),2328884,0,3069799,Same amount paid out on the next line (pass-through),Other money in
+16,2026-10-19,Babji (HMDA) & pipes,Babji,2328884,0,3069799,"Babji's money for HMDA & water pipes, paid out on the next line; counted in his capital",Partner / investor (money in)
 16,2026-10-19,Babji - HMDA & water pipes,HMDA / permissions,0,2328884,740915,"Ledger page 56: HMDA & water pipes 23,28,884",Permissions & fees
 16,2026-10-23,Sandeep (Nagesh land),Sandeep / Srinivas Goud,0,20000,720915,,Land payments
 16,2026-10-26,"Water, oil",Site expenses,0,180,720735,,Expenses

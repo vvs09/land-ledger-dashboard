@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en-IN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Land ledger dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<style>
+:root{--color-fg:#1f1e1d;--color-fg-muted:#6b6a66;--color-bg:#faf9f5;--color-panel:#ffffff;--color-border-line:#e6e3da;--color-ok:#2e7d4f;--color-warn:#c27a12;--color-bad:#c0392b;
+--font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-anthropic-serif:Georgia,"Times New Roman",serif;
+--cds-font-size-caption:12.5px;--cds-font-size-body:15px;--cds-font-size-heading:17px;--cds-font-size-title:28px;--cds-font-weight-medium:600;
+--cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:14px;--cds-gap-lg:22px;--cds-pad-sm:8px;--cds-pad-md:12px;--cds-pad-lg:18px;--cds-radius:10px;
+--cds-chart-grid:#ecebe6;--cds-chart-axis:#cfccc2;--cds-chart-reference:#9a978d;--cds-text-secondary:#6b6a66;
+--cds-surface-popover:#ffffff;--cds-border:#e6e3da;--cds-shadow-popover:0 4px 16px rgba(0,0,0,.12);--c0:#2f6fde;--c1:#e07a3f}
+@media (prefers-color-scheme: dark){:root{--color-fg:#ecebe6;--color-fg-muted:#a3a19a;--color-bg:#1c1b19;--color-panel:#262523;--color-border-line:#3a3936;--cds-chart-grid:#33322f;--cds-chart-axis:#4a4945;--cds-text-secondary:#a3a19a;--cds-surface-popover:#2e2d2a;--cds-border:#44433f;--c0:#6c9cf0;--c1:#f0a070}}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-body);line-height:1.45}
+#dash-root{max-width:1200px;margin:0 auto;padding:20px 16px 40px}
+.dash-skeleton{color:transparent;background:var(--color-border-line);border-radius:6px;min-height:1.2em}
+.dash-select{padding:8px 10px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-bg);color:var(--color-fg);font:inherit}
+.ll .foot{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin-top:var(--cds-gap-lg)}
+</style>
+<script>
+// Minimal stand-in for the Claude dashboard runtime
+window.dash = (() => {
+  const src = {}, calcs = [], draws = new Map();
+  const api = {
+    colors: ['var(--c0)', 'var(--c1)'],
+    data: (id) => src[id] || { status: 'loading', data: [] },
+    calc: (id, o) => calcs.push([id, o]),
+    onData: () => {},
+    draw: (name, fn) => {
+      if (fn) { draws.set(name, fn); return; }
+      const f = draws.get(name); if (f) document.querySelectorAll(`[data-draw="${name}"]`).forEach((el) => f(el));
+    },
+    _drawAll: () => draws.forEach((f, name) => document.querySelectorAll(`[data-draw="${name}"]`).forEach((el) => { try { f(el); } catch (e) { console.error(name, e); } })),
+    _load: async (files) => {
+      try {
+        for (const [id, url] of Object.entries(files)) {
+          const r = await fetch(url, { cache: 'no-store' }); if (!r.ok) throw new Error(url + ' ' + r.status);
+          let t = await r.text(); if (t.charCodeAt(0) === 0xFEFF) t = t.slice(1);
+          src[id] = { status: 'ok', data: d3.csvParse(t) };
+        }
+        for (const [id, o] of calcs) src[id] = { status: 'ok', data: o.fn(...o.inputs.map((i) => src[i].data)) };
+      } catch (e) {
+        console.error(e);
+        for (const [id] of [...Object.keys(files).map((k) => [k]), ...calcs]) if (!src[id]) src[id] = { status: 'error', data: [] };
+      }
+      api._drawAll();
+    },
+  };
+  return api;
+})();
+</script>
+</head><body><div id="dash-root">
+<style>
+.ll{container-type:inline-size;font-variant-numeric:tabular-nums}
+.ll h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0 0 var(--cds-gap-xs)}
+.ll h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.ll .sub{color:var(--color-fg-muted);margin:0 0 var(--cds-gap-lg)}
+.ll .lede{margin:0 0 var(--cds-gap-lg);max-width:60ch}
+.ll .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--cds-gap-md);margin-bottom:var(--cds-gap-lg)}
+.ll .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.ll .kpi .lbl{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.ll .kpi .val{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin-top:var(--cds-gap-xs);white-space:nowrap}
+.ll .kpi .note{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin-top:var(--cds-gap-xs)}
+.ll .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--cds-gap-md);margin-bottom:var(--cds-gap-md)}
+.ll .section{margin-bottom:var(--cds-gap-md)}
+.ll .cap{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:0 0 var(--cds-gap-sm)}
+.ll .chart{position:relative;min-height:220px}
+.ll .chart svg{display:block;width:100%;overflow:visible}
+.ll .chart text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
+.ll .chart .grid line{stroke:var(--cds-chart-grid)}
+.ll .chart .domain{stroke:var(--cds-chart-axis)}
+.ll .legend{display:flex;gap:var(--cds-gap-md);flex-wrap:wrap;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:var(--cds-gap-sm)}
+.ll .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.ll .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:var(--cds-pad-sm);font-size:var(--cds-font-size-caption);white-space:nowrap;z-index:2}
+.ll .tip b{display:block;color:var(--color-fg)}
+.ll .tip span{display:block;color:var(--cds-text-secondary)}
+.ll .controls{display:flex;gap:var(--cds-gap-sm);flex-wrap:wrap;margin-bottom:var(--cds-gap-sm)}
+.ll .controls input{flex:1 1 180px;min-width:0;padding:8px 10px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-bg);color:var(--color-fg);font:inherit}
+.ll .controls select{flex:0 1 220px;min-width:0}
+.ll .tbl{overflow:auto;max-height:520px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius)}
+.ll table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-caption)}
+.ll th,.ll td{padding:8px 10px;border-bottom:1px solid var(--color-border-line);text-align:left;vertical-align:top}
+.ll th{position:sticky;top:0;background:var(--color-panel);font-weight:var(--cds-font-weight-medium);z-index:1}
+.ll td.n,.ll th.n{text-align:right;white-space:nowrap}
+.ll td.in{color:var(--color-ok)}
+.ll td.dt{white-space:nowrap}
+.ll .shown{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin-top:var(--cds-gap-xs)}
+.ll .flag td{background:color-mix(in srgb,var(--color-warn) 10%,transparent)}
+.ll .list{margin:0;padding:0;list-style:none}
+.ll .list li{padding:var(--cds-pad-sm) 0;border-bottom:1px solid var(--color-border-line)}
+.ll .list li:last-child{border-bottom:0}
+.ll .list .t{display:flex;justify-content:space-between;gap:var(--cds-gap-sm);font-weight:var(--cds-font-weight-medium)}
+.ll .list .m{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.ll details summary{cursor:pointer;color:var(--color-fg-muted)}
+@container (max-width:560px){
+  .ll .hide-sm{display:none}
+  .ll .kpi .val{font-size:var(--cds-font-size-heading)}
+  .ll .card{padding:var(--cds-pad-md)}
+  .ll th,.ll td{padding:6px 8px}
+}
+</style>
+
+<div class="ll">
+  <h1 id="title">Land ledger dashboard</h1>
+  <p class="sub" id="period">From the handwritten cash book, <span data-draw="from" data-source="totals" data-field="from" data-row="0">—</span> to <span data-draw="to" data-source="totals" data-field="to" data-row="0">—</span></p>
+  <p class="lede" id="takeaway">Partners and others have put in <b data-draw="t-rec" data-source="totals" data-field="received" data-row="0">—</b> and <b data-draw="t-paid" data-source="totals" data-field="paid" data-row="0">—</b> has gone out, mostly on land, leaving <b data-draw="t-cash" data-source="totals" data-field="cash" data-row="0">—</b> in hand.</p>
+
+  <div class="kpis" id="kpis">
+    <div class="card kpi" id="kpi-received" data-embeddable>
+      <div class="lbl">Total received</div>
+      <div class="val dash-skeleton" data-draw="k-rec" data-source="totals" data-field="received" data-row="0"></div>
+      <div class="note">Partner money and other receipts</div>
+    </div>
+    <div class="card kpi" id="kpi-paid" data-embeddable>
+      <div class="lbl">Total paid</div>
+      <div class="val dash-skeleton" data-draw="k-paid" data-source="totals" data-field="paid" data-row="0"></div>
+      <div class="note">Land, permissions and expenses</div>
+    </div>
+    <div class="card kpi" id="kpi-cash" data-embeddable>
+      <div class="lbl">Cash in hand</div>
+      <div class="val dash-skeleton" data-draw="k-cash" data-source="totals" data-field="cash" data-row="0"></div>
+      <div class="note">Received minus paid</div>
+    </div>
+    <div class="card kpi" id="kpi-land" data-embeddable>
+      <div class="lbl">Paid for land</div>
+      <div class="val dash-skeleton" data-draw="k-land" data-source="totals" data-field="land" data-row="0"></div>
+      <div class="note">To land owners and sellers</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card" id="monthly-card" data-embeddable>
+      <h2 id="monthly-h">Money in and out each month</h2>
+      <div class="legend"><span><i class="sw" data-sw="0"></i>Received</span><span><i class="sw" data-sw="1"></i>Paid</span></div>
+      <div class="chart" data-draw="monthly" data-source="monthly"></div>
+    </div>
+    <div class="card" id="balance-card" data-embeddable>
+      <h2 id="balance-h">Cash in hand over time</h2>
+      <p class="cap">Balance at the end of each day. Below zero means more was paid out than had come in.</p>
+      <div class="chart" data-draw="balance" data-source="daily"></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card" id="spend-card" data-embeddable>
+      <h2 id="spend-h">Where the money went</h2>
+      <div class="chart" data-draw="spend" data-source="spend"></div>
+    </div>
+    <div class="card" id="payees-card" data-embeddable>
+      <h2 id="payees-h">Biggest land payments</h2>
+      <p class="cap">Top 10 people paid for land, all time</p>
+      <div class="chart" data-draw="payees" data-source="payees"></div>
+    </div>
+  </div>
+
+  <div class="card section" id="partners-card" data-embeddable>
+    <h2 id="partners-h">Partner capital: book vs slip</h2>
+    <p class="cap">Bars show what the cash book records from each partner. The tick shows the figure on the handwritten partner slip.</p>
+    <div class="legend"><span><i class="sw" data-sw="0"></i>In the cash book</span><span><i class="sw" style="background:var(--color-fg)"></i>On the slip</span><span><i class="sw" style="background:var(--color-warn)"></i>Does not match</span></div>
+    <div class="chart" data-draw="partners" data-source="partners"></div>
+  </div>
+
+  <div class="card section" id="checks-card">
+    <h2 id="checks-h">Entries to check in the book</h2>
+    <p class="cap">Readings that were unclear, possible duplicates and other notes</p>
+    <ul class="list" data-draw="checks" data-source="checks"></ul>
+  </div>
+
+  <div class="card section" id="cashbook-card">
+    <h2 id="cashbook-h">Cash book</h2>
+    <div class="controls">
+      <input type="search" id="cb-search" placeholder="Search name or particulars" aria-label="Search the cash book">
+      <select class="dash-select" id="cb-type" aria-label="Type">
+        <option value="">All types</option>
+        <option>Partner / investor (money in)</option>
+        <option>Other money in</option>
+        <option>Land payments</option>
+        <option>Permissions &amp; fees</option>
+        <option>Expenses</option>
+      </select>
+    </div>
+    <div class="tbl">
+      <table data-source="rows" data-row-key="key">
+        <thead><tr>
+          <th class="hide-sm" data-field="page">Page</th>
+          <th data-field="date">Date</th>
+          <th data-field="party">Party</th>
+          <th class="hide-sm" data-field="particulars">Particulars</th>
+          <th class="n" data-field="received">Received</th>
+          <th class="n" data-field="paid">Paid</th>
+          <th class="n hide-sm" data-field="balance">Balance</th>
+        </tr></thead>
+        <tbody data-draw="cbtable"></tbody>
+      </table>
+    </div>
+    <div class="shown" data-draw="cbcount"></div>
+  </div>
+
+  <details id="about">
+    <summary>How to update this dashboard</summary>
+    <p>The numbers come from the Cash Book sheet of the Excel workbook, saved as CSV, plus the partner slip. To update, save the Cash Book sheet of the workbook as CSV (UTF-8), name it cash_book.csv and replace the file in the repository's data folder.</p>
+  </details>
+</div>
+
+<script>
+window.LL = {
+  num: (v) => { if (v == null) return 0; if (typeof v === 'number') return v; const s = String(v).replace(/[^0-9.\-]/g, ''); const n = parseFloat(s); return isNaN(n) ? 0 : n; },
+  date: (v) => {
+    if (!v) return null; const s = String(v).trim();
+    let m = s.match(/^(\d{4})-(\d{2})-(\d{2})/); if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+    const mon = {jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+    m = s.match(/^(\d{1,2})[-\/ ]([A-Za-z]{3})[a-z]*[-\/ ](\d{2,4})$/);
+    if (m) { const y = m[3].length === 2 ? 2000 + +m[3] : +m[3]; return `${y}-${String(mon[m[2].toLowerCase()]).padStart(2,'0')}-${m[1].padStart(2,'0')}`; }
+    m = s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})$/);
+    if (m) { const y = m[3].length === 2 ? 2000 + +m[3] : +m[3]; return `${y}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`; }
+    return null;
+  },
+  inr: (n) => (n < 0 ? '-' : '') + '₹' + Math.round(Math.abs(n)).toLocaleString('en-IN'),
+  short: (n) => { const a = Math.abs(n), s = n < 0 ? '-' : ''; if (a >= 1e7) return s + '₹' + (a / 1e7).toFixed(a >= 1e8 ? 0 : 1) + ' Cr'; if (a >= 1e5) return s + '₹' + (a / 1e5).toFixed(a >= 1e6 ? 0 : 1) + ' L'; if (a >= 1e3) return s + '₹' + Math.round(a / 1e3) + 'K'; return s + '₹' + Math.round(a); },
+  day: (iso) => iso ? d3.utcFormat('%-d %b %Y')(new Date(iso + 'T00:00:00Z')) : '',
+  tip: (box) => {
+    let t = box.querySelector(':scope > .tip');
+    if (!t) { t = document.createElement('div'); t.className = 'tip'; t.hidden = true; box.appendChild(t); }
+    return {
+      show(ev, title, lines) {
+        t.replaceChildren(); const b = document.createElement('b'); b.textContent = title; t.appendChild(b);
+        lines.forEach((l) => { const s = document.createElement('span'); s.textContent = l; t.appendChild(s); });
+        t.hidden = false; const r = box.getBoundingClientRect(); const x = ev.clientX - r.left, y = ev.clientY - r.top;
+        const w = t.offsetWidth, h = t.offsetHeight;
+        t.style.left = Math.max(0, Math.min(r.width - w, x - w / 2)) + 'px'; t.style.top = Math.max(0, y - h - 12) + 'px';
+      },
+      hide() { t.hidden = true; }
+    };
+  },
+  ok: (...ids) => ids.every((id) => dash.data(id).status === 'ok'),
+  failed: (...ids) => ids.some((id) => dash.data(id).status === 'error'),
+};
+</script>
+
+<script>
+dash.calc('rows', {
+  inputs: ['cashbook'], title: 'Cash book, cleaned',
+  description: 'Each cash book line with amounts and dates read as numbers, and the running balance.',
+  fn: (cashbook) => {
+    let bal = 0;
+    return cashbook.map((r, i) => {
+      const col = (p) => r[Object.keys(r).find((k) => k.trim().toLowerCase().startsWith(p))];
+      const received = LL.num(col('received')), paid = LL.num(col('paid'));
+      bal += received - paid;
+      return { key: String(i + 1), page: LL.num(col('page')), date: LL.date(col('date')), party: col('party') || '', particulars: col('particulars') || '', type: col('type') || '', received, paid, balance: bal, note: col('note') || '' };
+    });
+  }
+});
+dash.calc('totals', {
+  inputs: ['rows'], title: 'Totals',
+  description: 'Total received, paid, cash in hand and totals by type, over the whole cash book.',
+  fn: (rows) => {
+    const sum = (f, t) => d3.sum(rows.filter((r) => !t || r.type === t), (r) => r[f]);
+    const dates = rows.map((r) => r.date).filter(Boolean).sort();
+    const received = sum('received'), paid = sum('paid');
+    return [{ received, paid, cash: received - paid, land: sum('paid', 'Land payments'), fees: sum('paid', 'Permissions & fees'), expenses: sum('paid', 'Expenses'), from: dates[0] || '', to: dates[dates.length - 1] || '', entries: rows.length }];
+  }
+});
+dash.calc('monthly', {
+  inputs: ['rows'], title: 'Money in and out by month',
+  description: 'Received and paid added up for each calendar month.',
+  fn: (rows) => d3.rollups(rows.filter((r) => r.date), (v) => ({ received: d3.sum(v, (r) => r.received), paid: d3.sum(v, (r) => r.paid) }), (r) => r.date.slice(0, 7))
+    .sort((a, b) => d3.ascending(a[0], b[0])).map(([month, v]) => ({ month, ...v }))
+});
+dash.calc('daily', {
+  inputs: ['rows'], title: 'Cash in hand by day',
+  description: 'The running balance after the last cash book line of each day.',
+  fn: (rows) => d3.rollups(rows.filter((r) => r.date), (v) => v[v.length - 1].balance, (r) => r.date)
+    .sort((a, b) => d3.ascending(a[0], b[0])).map(([date, balance]) => ({ date, balance }))
+});
+dash.calc('spend', {
+  inputs: ['rows'], title: 'Paid out by type',
+  description: 'Money paid out, added up by type.',
+  fn: (rows) => d3.rollups(rows.filter((r) => r.paid > 0), (v) => d3.sum(v, (r) => r.paid), (r) => r.type || 'Other')
+    .map(([type, paid]) => ({ type, paid })).sort((a, b) => b.paid - a.paid)
+});
+dash.calc('payees', {
+  inputs: ['rows'], title: 'Top land payments by person',
+  description: 'Land payments added up for each person, top 10.',
+  fn: (rows) => d3.rollups(rows.filter((r) => r.type === 'Land payments'), (v) => d3.sum(v, (r) => r.paid) - d3.sum(v, (r) => r.received), (r) => r.party)
+    .map(([party, paid]) => ({ party, paid })).sort((a, b) => b.paid - a.paid).slice(0, 10)
+});
+dash.calc('partners', {
+  inputs: ['rows', 'slip'], title: 'Partner capital vs slip',
+  description: 'Money received from each partner in the cash book, beside the figure on the handwritten slip (1.0 = 10 lakh).',
+  fn: (rows, slip) => slip.map((s) => {
+    const partner = s['Partner'];
+    const slipAmt = Math.round(LL.num(s[Object.keys(s).find((k) => k.toLowerCase().startsWith('slip'))]) * 1e6);
+    const book = d3.sum(rows.filter((r) => r.party === partner), (r) => r.received);
+    return { partner, book, slip: slipAmt, diff: book - slipAmt };
+  }).sort((a, b) => b.book - a.book)
+});
+dash.calc('checks', {
+  inputs: ['rows'], title: 'Entries with notes',
+  description: 'Cash book lines that carry a note to check against the book.',
+  fn: (rows) => rows.filter((r) => r.note).map((r) => ({ key: r.key, page: r.page, date: r.date, party: r.party, particulars: r.particulars, amount: r.received || r.paid, note: r.note }))
+});
+</script>
+
+<script>
+const tval = (f, fmt) => (el) => {
+  el.classList.remove('dash-skeleton');
+  const t = dash.data('totals');
+  el.textContent = t.status === 'ok' && t.data[0] ? fmt(t.data[0][f]) : '—';
+};
+dash.draw('from', tval('from', LL.day));
+dash.draw('to', tval('to', LL.day));
+dash.draw('t-rec', tval('received', LL.inr));
+dash.draw('t-paid', tval('paid', LL.inr));
+dash.draw('t-cash', tval('cash', LL.inr));
+dash.draw('k-rec', tval('received', LL.inr));
+dash.draw('k-paid', tval('paid', LL.inr));
+dash.draw('k-cash', tval('cash', LL.inr));
+dash.draw('k-land', tval('land', LL.inr));
+
+function msg(el, text) { el.replaceChildren(); const p = document.createElement('p'); p.className = 'cap'; p.textContent = text; el.appendChild(p); }
+function state(el, id) {
+  const s = dash.data(id).status;
+  if (s === 'ok') return true;
+  msg(el, s === 'error' ? 'This chart could not load its data.' : '—');
+  return false;
+}
+function yAxis(svg, y, w, m) {
+  svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`)
+    .call(d3.axisLeft(y).ticks(5).tickSize(-(w - m.l - m.r)).tickFormat(LL.short))
+    .call((g) => g.select('.domain').remove());
+}
+
+dash.draw('monthly', (el) => {
+  if (!state(el, 'monthly')) return;
+  const data = dash.data('monthly').data; el.replaceChildren();
+  const w = el.clientWidth || 320, h = 240, m = { t: 8, r: 4, b: 24, l: 56 };
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('height', h).attr('role', 'img').attr('aria-label', 'Bar chart of money received and paid each month');
+  const x = d3.scaleBand().domain(data.map((d) => d.month)).range([m.l, w - m.r]).padding(0.2);
+  const x1 = d3.scaleBand().domain(['received', 'paid']).range([0, x.bandwidth()]).padding(0.08);
+  const y = d3.scaleLinear().domain([0, d3.max(data, (d) => Math.max(d.received, d.paid)) || 1]).nice().range([h - m.b, m.t]);
+  yAxis(svg, y, w, m);
+  const every = Math.ceil(data.length / Math.max(1, Math.floor((w - m.l) / 38)));
+  svg.append('g').attr('transform', `translate(0,${h - m.b})`)
+    .call(d3.axisBottom(x).tickSize(0).tickPadding(6).tickFormat((d, i) => i % every ? '' : d3.utcFormat(i === 0 || d.endsWith('-01') ? "%b '%y" : '%b')(new Date(d + '-01T00:00:00Z'))))
+    .call((g) => g.select('.domain').attr('stroke', 'var(--cds-chart-axis)'));
+  const tip = LL.tip(el);
+  const g = svg.append('g').selectAll('g').data(data).join('g').attr('transform', (d) => `translate(${x(d.month)},0)`);
+  g.selectAll('rect').data((d) => [['received', d.received], ['paid', d.paid]]).join('rect')
+    .attr('x', (d) => x1(d[0])).attr('width', x1.bandwidth()).attr('y', (d) => y(d[1])).attr('height', (d) => y(0) - y(d[1])).attr('rx', 2)
+    .style('fill', (d) => d[0] === 'received' ? dash.colors[0] : dash.colors[1]);
+  g.append('rect').attr('width', x.bandwidth()).attr('y', m.t).attr('height', h - m.t - m.b).attr('fill', 'transparent')
+    .on('pointermove', (ev, d) => tip.show(ev, d3.utcFormat('%B %Y')(new Date(d.month + '-01T00:00:00Z')), ['Received ' + LL.inr(d.received), 'Paid ' + LL.inr(d.paid)]))
+    .on('pointerleave', () => tip.hide());
+});
+
+dash.draw('balance', (el) => {
+  if (!state(el, 'daily')) return;
+  const data = dash.data('daily').data.map((d) => ({ ...d, t: new Date(d.date + 'T00:00:00Z') })); el.replaceChildren();
+  const w = el.clientWidth || 320, h = 240, m = { t: 8, r: 8, b: 24, l: 56 };
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('height', h).attr('role', 'img').attr('aria-label', 'Line chart of cash in hand at the end of each day');
+  const x = d3.scaleUtc().domain(d3.extent(data, (d) => d.t)).range([m.l, w - m.r]);
+  const y = d3.scaleLinear().domain(d3.extent([0, ...data.map((d) => d.balance)])).nice().range([h - m.b, m.t]);
+  yAxis(svg, y, w, m);
+  svg.append('g').attr('transform', `translate(0,${h - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(w / 90))).tickSizeOuter(0).tickFormat(d3.utcFormat("%b '%y")))
+    .call((g) => g.select('.domain').attr('stroke', 'var(--cds-chart-axis)'));
+  svg.append('line').attr('x1', m.l).attr('x2', w - m.r).attr('y1', y(0)).attr('y2', y(0)).style('stroke', 'var(--cds-chart-reference)');
+  svg.append('path').datum(data).attr('fill', 'none').style('stroke', dash.colors[0]).attr('stroke-width', 2)
+    .attr('d', d3.line().x((d) => x(d.t)).y((d) => y(d.balance)));
+  const dot = svg.append('circle').attr('r', 4).style('fill', dash.colors[0]).attr('display', 'none');
+  const tip = LL.tip(el), bis = d3.bisector((d) => d.t).center;
+  svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', w - m.l - m.r).attr('height', h - m.t - m.b).attr('fill', 'transparent')
+    .on('pointermove', (ev) => { const [px] = d3.pointer(ev); const d = data[bis(data, x.invert(px))]; if (!d) return; dot.attr('display', null).attr('cx', x(d.t)).attr('cy', y(d.balance)); tip.show(ev, LL.day(d.date), ['Cash in hand ' + LL.inr(d.balance)]); })
+    .on('pointerleave', () => { dot.attr('display', 'none'); tip.hide(); });
+});
+
+function hbars(el, data, label, value, opts = {}) {
+  el.replaceChildren();
+  const w = el.clientWidth || 320, row = 30, m = { t: 4, r: 64, b: 4, l: 0 };
+  const lw = Math.min(170, Math.max(90, w * 0.38));
+  const h = m.t + m.b + data.length * row;
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${w} ${h}`).attr('height', h).attr('role', 'img').attr('aria-label', opts.aria || 'Bar chart');
+  const max = d3.max(data, (d) => Math.max(value(d), opts.mark ? opts.mark(d) : 0)) || 1;
+  const x = d3.scaleLinear().domain([0, max]).range([lw, w - m.r]);
+  const tip = LL.tip(el);
+  const g = svg.selectAll('g').data(data).join('g').attr('transform', (d, i) => `translate(0,${m.t + i * row})`);
+  g.append('text').attr('x', 0).attr('y', row / 2).attr('dy', '0.35em').text((d) => label(d)).each(function () {
+    const t = d3.select(this); let s = t.text(); while (this.getComputedTextLength() > lw - 8 && s.length > 3) { s = s.slice(0, -2); t.text(s + '…'); }
+  });
+  g.append('rect').attr('x', lw).attr('y', 6).attr('height', row - 12).attr('rx', 2).attr('width', (d) => Math.max(1, x(value(d)) - lw))
+    .style('fill', (d) => opts.color ? opts.color(d) : dash.colors[0]);
+  if (opts.mark) g.append('line').attr('x1', (d) => x(opts.mark(d))).attr('x2', (d) => x(opts.mark(d))).attr('y1', 2).attr('y2', row - 2).style('stroke', 'var(--color-fg)').attr('stroke-width', 2);
+  g.append('text').attr('x', (d) => Math.max(x(value(d)), opts.mark ? x(opts.mark(d)) : 0) + 6).attr('y', row / 2).attr('dy', '0.35em').text((d) => LL.short(value(d)));
+  g.append('rect').attr('width', w).attr('height', row).attr('fill', 'transparent')
+    .on('pointermove', (ev, d) => tip.show(ev, label(d), opts.tipLines(d))).on('pointerleave', () => tip.hide());
+}
+
+dash.draw('spend', (el) => {
+  if (!state(el, 'spend')) return;
+  hbars(el, dash.data('spend').data, (d) => d.type, (d) => d.paid, { aria: 'Bar chart of money paid out by type', tipLines: (d) => ['Paid ' + LL.inr(d.paid)] });
+});
+dash.draw('payees', (el) => {
+  if (!state(el, 'payees')) return;
+  hbars(el, dash.data('payees').data, (d) => d.party, (d) => d.paid, { aria: 'Bar chart of the ten biggest land payments by person', tipLines: (d) => ['Paid for land ' + LL.inr(d.paid)] });
+});
+dash.draw('partners', (el) => {
+  if (!state(el, 'partners')) return;
+  hbars(el, dash.data('partners').data, (d) => d.partner, (d) => d.book, {
+    aria: 'Bar chart of each partner\'s capital in the cash book, with the slip figure marked',
+    mark: (d) => d.slip,
+    color: (d) => Math.abs(d.diff) > 1000 ? 'var(--color-warn)' : dash.colors[0],
+    tipLines: (d) => ['Cash book ' + LL.inr(d.book), 'Slip ' + LL.inr(d.slip), Math.abs(d.diff) > 1000 ? 'Difference ' + LL.inr(d.diff) : 'Matches the slip'],
+  });
+});
+
+dash.draw('checks', (el) => {
+  const s = dash.data('checks');
+  el.replaceChildren();
+  if (s.status !== 'ok') { const li = document.createElement('li'); li.className = 'm'; li.textContent = s.status === 'error' ? 'This list could not load.' : '—'; el.appendChild(li); return; }
+  s.data.forEach((r) => {
+    const li = document.createElement('li');
+    const t = document.createElement('div'); t.className = 't';
+    const a = document.createElement('span'); a.textContent = r.particulars || r.party;
+    const b = document.createElement('span'); b.textContent = LL.inr(r.amount);
+    t.append(a, b);
+    const m1 = document.createElement('div'); m1.className = 'm'; m1.textContent = `Page ${r.page} · ${LL.day(r.date)}`;
+    const m2 = document.createElement('div'); m2.className = 'm'; m2.textContent = r.note;
+    li.append(t, m1, m2); el.appendChild(li);
+  });
+});
+
+document.querySelectorAll('[data-sw]').forEach((e) => { e.style.background = dash.colors[+e.dataset.sw]; });
+window.LLfilter = { q: '', type: '' };
+document.querySelectorAll('#cb-search').forEach((inp) => inp.addEventListener('input', () => { LLfilter.q = inp.value.trim().toLowerCase(); dash.draw('cbtable'); dash.draw('cbcount'); }));
+document.querySelectorAll('#cb-type').forEach((sel) => sel.addEventListener('change', () => { LLfilter.type = sel.value; dash.draw('cbtable'); dash.draw('cbcount'); }));
+function cbRows() {
+  const d = dash.data('rows'); if (d.status !== 'ok') return null;
+  return d.data.filter((r) => (!LLfilter.type || r.type === LLfilter.type) && (!LLfilter.q || (r.party + ' ' + r.particulars).toLowerCase().includes(LLfilter.q))).slice().reverse();
+}
+dash.draw('cbtable', (tb) => {
+  const rows = cbRows(); tb.replaceChildren();
+  if (!rows) { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 7; td.textContent = dash.data('rows').status === 'error' ? 'The cash book could not load.' : '—'; return; }
+  rows.forEach((r) => {
+    const tr = tb.insertRow(); tr.dataset.key = r.key; if (r.note) tr.className = 'flag';
+    const c = (txt, cls) => { const td = tr.insertCell(); if (cls) td.className = cls; td.textContent = txt; };
+    c(String(r.page), 'hide-sm'); c(r.date ? d3.utcFormat("%-d %b '%y")(new Date(r.date + 'T00:00:00Z')) : '', 'dt'); c(r.party); c(r.particulars, 'hide-sm');
+    c(r.received ? LL.inr(r.received) : '', 'n in'); c(r.paid ? LL.inr(r.paid) : '', 'n'); c(LL.inr(r.balance), 'n hide-sm');
+  });
+});
+dash.draw('cbcount', (el) => {
+  const rows = cbRows();
+  el.textContent = rows ? `Showing ${rows.length} entries, newest first. Highlighted rows have a note to check.` : '';
+});
+</script>
+
+<p class="ll foot">Data: data/cash_book.csv and data/partner_slip.csv in this repository.</p>
+</div>
+<script>
+document.querySelectorAll('[data-sw]').forEach((e) => { e.style.background = dash.colors[+e.dataset.sw]; });
+dash._drawAll();
+dash._load({ cashbook: 'data/cash_book.csv', slip: 'data/partner_slip.csv' });
+let rz; new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(dash._drawAll, 150); }).observe(document.querySelector('.ll'));
+</script>
+</body></html>

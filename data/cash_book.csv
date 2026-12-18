@@ -1,0 +1,393 @@
+Page,Date,Particulars (as written),Party,Received (₹),Paid (₹),Running cash balance (₹),Note,Type
+1,2025-11-22,Anna (Jagan Reddy G),GJR (Jagan Reddy),50000,0,50000,,Partner / investor (money in)
+1,2025-11-22,Siddarth Reddy,Siddharth Reddy,40000,0,90000,,Partner / investor (money in)
+1,2025-11-22,MRN Reddy,MRN Reddy,30000,0,120000,,Partner / investor (money in)
+1,2025-11-22,Sudhakar Reddy,Sudhakar Reddy,30000,0,150000,,Partner / investor (money in)
+1,2025-11-22,Babujee,Babji,100000,0,250000,,Partner / investor (money in)
+1,2025-11-22,Ramachandra Murthy,Ramu PPVMS,50000,0,300000,Matches Ramu PPVMS ledger 22/11/25,Partner / investor (money in)
+1,2025-11-22,G. Anantha Ramulu Goud (39 GTS),Anantha Ramulu Goud,0,300000,0,,Land payments
+1,2025-11-24,Anna (Jagan Reddy),GJR (Jagan Reddy),40000,0,40000,,Partner / investor (money in)
+1,2025-11-24,Siddarth Reddy,Siddharth Reddy,40000,0,80000,,Partner / investor (money in)
+1,2025-11-24,M.R.N Reddy,MRN Reddy,50000,0,130000,,Partner / investor (money in)
+1,2025-11-24,N. Eashwar (41 GTS),Eshwar,0,160000,-30000,,Land payments
+1,2025-11-24,N. Eashwar - commission,Eshwar,0,20000,-50000,,Land payments
+1,2025-11-26,Sandeep token amount,Sandeep / Srinivas Goud,0,2500,-52500,,Land payments
+1,2025-11-24,Suddakar Reddy,Sudhakar Reddy,50000,0,-2500,,Partner / investor (money in)
+1,2025-11-28,Santhosh,Other,0,5000,-7500,,Expenses
+1,2025-11-29,Ajai,Ajay,100000,0,92500,,Partner / investor (money in)
+1,2025-11-29,MRN Reddy,MRN Reddy,150000,0,242500,,Partner / investor (money in)
+1,2025-11-29,G.J.R,GJR (Jagan Reddy),50000,0,292500,,Partner / investor (money in)
+1,2025-11-29,Siddharth Reddy,Siddharth Reddy,50000,0,342500,,Partner / investor (money in)
+2,2025-12-01,Vam Archi,Other,0,200,342300,,Expenses
+2,2025-12-01,Sandeep Goud,Sandeep / Srinivas Goud,0,50000,292300,,Land payments
+2,2025-12-01,Narayana Chami,Narayana,0,20000,272300,,Expenses
+2,2025-12-01,Books,Office expenses,0,100,272200,,Expenses
+2,2025-12-03,Narayana Chami,Narayana,0,30000,242200,,Expenses
+2,2025-12-05,Sri Sailam,Srisailam (misc),0,20000,222200,,Expenses
+2,2025-12-05,Narayana,Narayana,0,100000,122200,,Expenses
+2,2025-12-05,Sudhakar Reddy,Sudhakar Reddy,70000,0,192200,,Partner / investor (money in)
+2,2025-12-08,Sri Sailam,Srisailam (misc),0,20000,172200,,Expenses
+2,2025-12-08,Sandeep Goud,Sandeep / Srinivas Goud,0,10000,162200,,Land payments
+2,2025-12-08,Narayana,Narayana,0,40000,122200,,Expenses
+2,2025-12-12,Sangam Sir,SMR (Charan / Suresh / Sangam Sir),0,20000,102200,Sangam Sir treated as SMR (see 30/1/26 and 14/11/26),Partner / investor (money in)
+2,2025-12-15,Sathyam (MRNR),Sathyam (MRNR),100000,0,202200,,Partner / investor (money in)
+2,2025-12-18,G.J.R,GJR (Jagan Reddy),50000,0,252200,,Partner / investor (money in)
+2,2025-12-18,Sudhakar Reddy,Sudhakar Reddy,165000,0,417200,,Partner / investor (money in)
+2,2025-12-18,MRN Reddy,MRN Reddy,40000,0,457200,,Partner / investor (money in)
+2,2025-12-18,Sathyam c/o (MRNR),Sathyam (MRNR),100000,0,557200,,Partner / investor (money in)
+2,2025-12-18,Siddharth Reddy,Siddharth Reddy,50000,0,607200,,Partner / investor (money in)
+2,2025-12-18,Anantha Ramulu Goud,Anantha Ramulu Goud,0,330000,277200,,Land payments
+3,2025-12-18,Eshwar Land,Eshwar,0,525000,-247800,,Land payments
+3,2025-12-20,Babji,Babji,200000,0,-47800,,Partner / investor (money in)
+3,2025-12-20,Veera Reddy land advance,Veera Reddy,0,50000,-97800,,Land payments
+3,2025-12-20,Prabhakar Goud land advance,Prabhakar Goud (Srisailam / Mallikarjun),0,50000,-147800,,Land payments
+3,2025-12-22,Golla Vittal,Golla Vittal,0,10000,-157800,,Land payments
+3,2025-12-24,Charan,SMR (Charan / Suresh / Sangam Sir),50000,0,-107800,,Partner / investor (money in)
+3,2025-12-24,Ajai,Ajay,50000,0,-57800,,Partner / investor (money in)
+3,2025-12-24,G.J.R,GJR (Jagan Reddy),200000,0,142200,,Partner / investor (money in)
+3,2025-12-27,N. Srisailam & Mallikarjun,Prabhakar Goud (Srisailam / Mallikarjun),0,250000,-107800,Ledger dates this 22/12/25,Land payments
+3,2025-12-27,Narsimha Reddy,Narsimha Reddy,145000,0,37200,,Partner / investor (money in)
+3,2025-12-31,Sandeep Goud,Sandeep / Srinivas Goud,0,10000,27200,,Land payments
+3,2026-01-05,Anantha Ramulu Goud,Anantha Ramulu Goud,0,55000,-27800,,Land payments
+3,2026-01-05,Narsimha Reddy,Narsimha Reddy,100000,0,72200,,Partner / investor (money in)
+3,2026-01-05,Narsimha Reddy,Narsimha Reddy,455000,0,527200,,Partner / investor (money in)
+3,2026-01-05,Veera Reddy land,Veera Reddy,0,450000,77200,,Land payments
+3,2026-01-05,Sudhakar Reddy,Sudhakar Reddy,85000,0,162200,,Partner / investor (money in)
+3,2026-01-05,G.J.R,GJR (Jagan Reddy),300000,0,462200,,Partner / investor (money in)
+3,2026-01-05,Siddharth Reddy,Siddharth Reddy,230000,0,692200,,Partner / investor (money in)
+3,2026-01-06,Sandeep Goud,Sandeep / Srinivas Goud,0,127500,564700,,Land payments
+4,2026-01-06,Sri Sailam (Prabhakar Goud),Prabhakar Goud (Srisailam / Mallikarjun),0,250000,314700,,Land payments
+4,2026-01-07,S. Narsimha Reddy,Narsimha Reddy,30000,0,344700,,Partner / investor (money in)
+4,2026-01-07,G.J.R,GJR (Jagan Reddy),140000,0,484700,,Partner / investor (money in)
+4,2026-01-07,Eshwar,Eshwar,0,170000,314700,,Land payments
+4,2026-01-07,Vittal Goud (Golla),Golla Vittal,0,100000,214700,,Land payments
+4,2026-01-07,Narsimha Reddy,Narsimha Reddy,20000,0,234700,,Partner / investor (money in)
+4,2026-01-07,Siddharth Reddy,Siddharth Reddy,80000,0,314700,,Partner / investor (money in)
+4,2026-01-08,Anantha Ramulu Goud,Anantha Ramulu Goud,0,200000,114700,,Land payments
+4,2026-01-09,Ramchander land (24 GTS),Ramchander,0,20000,94700,,Land payments
+4,2026-01-09,Elizabeth land (24 GTS),Elizabeth,0,20000,74700,,Land payments
+4,2026-01-09,Siddharth Reddy,Siddharth Reddy,140000,0,214700,,Partner / investor (money in)
+4,2026-01-09,Srisailam,Srisailam (misc),0,30000,184700,,Expenses
+4,2026-01-09,Thirupathi Reddy,Thirupathi Reddy,100000,0,284700,,Partner / investor (money in)
+4,2026-01-12,Narayana,Narayana,0,10000,274700,,Expenses
+4,2026-01-13,M.R.N Reddy,MRN Reddy,32000,0,306700,,Partner / investor (money in)
+4,2026-01-13,Expenses up to 31 Dec 2025 (MRNR),MRN Reddy - expenses,0,76829,229871,,Expenses
+4,2026-01-13,G.J.R paid,GJR (Jagan Reddy),31500,0,261371,,Partner / investor (money in)
+4,2026-01-13,MRN Reddy paid,MRN Reddy,45329,0,306700,,Partner / investor (money in)
+4,2026-01-22,Sandeep Goud (Srinivas Goud),Sandeep / Srinivas Goud,0,850000,-543300,,Land payments
+5,2026-01-22,Sudhakar Reddy,Sudhakar Reddy,260000,0,-283300,,Partner / investor (money in)
+5,2026-01-22,M.R.N Reddy,MRN Reddy,250000,0,-33300,,Partner / investor (money in)
+5,2026-01-22,Siddharth Reddy,Siddharth Reddy,150000,0,116700,,Partner / investor (money in)
+5,2026-01-22,Srujan Reddy,Srujan Reddy,400000,0,516700,,Partner / investor (money in)
+5,2026-01-24,Eshwar land,Eshwar,0,80000,436700,,Land payments
+5,2026-01-24,Julakanti Srinu,Other,0,15000,421700,,Expenses
+5,2026-01-24,Sandeep Goud (Srinivas Goud),Sandeep / Srinivas Goud,0,5000,416700,,Land payments
+5,2026-01-28,Narsimha Reddy,Narsimha Reddy,150000,0,566700,,Partner / investor (money in)
+5,2026-01-28,Babji,Babji,300000,0,866700,,Partner / investor (money in)
+5,2026-01-28,Prabhakar Goud,Prabhakar Goud (Srisailam / Mallikarjun),0,500000,366700,,Land payments
+5,2026-01-30,Sangam Sir,SMR (Charan / Suresh / Sangam Sir),100000,0,466700,"SMR ledger shows SMR 1,00,000 on 30/1/26",Partner / investor (money in)
+5,2026-02-02,Sandeep Goud,Sandeep / Srinivas Goud,0,205000,261700,,Land payments
+5,2026-02-03,M.R.N Reddy,MRN Reddy,30000,0,291700,,Partner / investor (money in)
+5,2026-02-03,Temple,Other,0,30000,261700,,Expenses
+5,2026-02-08,Sudhakar Reddy,Sudhakar Reddy,50000,0,311700,,Partner / investor (money in)
+5,2026-02-08,Sandeep Goud,Sandeep / Srinivas Goud,0,50000,261700,,Land payments
+5,2026-02-11,MRN Reddy,MRN Reddy,20000,0,281700,,Partner / investor (money in)
+5,2026-02-11,Sandeep Goud,Sandeep / Srinivas Goud,0,20000,261700,,Land payments
+5,2026-02-13,Babji,Babji,245000,0,506700,,Partner / investor (money in)
+6,2026-02-14,Sandeep Goud,Sandeep / Srinivas Goud,0,200000,306700,,Land payments
+6,2026-02-14,Hithender Reddy (MRNR),Hithender Reddy (MRNR),50000,0,356700,,Partner / investor (money in)
+6,2026-02-14,Sandeep Goud,Sandeep / Srinivas Goud,0,50000,306700,,Land payments
+6,2026-02-20,Sandeep salt,Sandeep / Srinivas Goud,0,10000,296700,,Land payments
+6,2026-02-20,Suresh SMR,SMR (Charan / Suresh / Sangam Sir),500000,0,796700,,Partner / investor (money in)
+6,2026-02-20,Hithender Reddy (MRNR),Hithender Reddy (MRNR),250000,0,1046700,,Partner / investor (money in)
+6,2026-02-20,MRN Reddy,MRN Reddy,70000,0,1116700,,Partner / investor (money in)
+6,2026-02-20,Babji,Babji,145000,0,1261700,,Partner / investor (money in)
+6,2026-02-20,Rajesh Reddy (Sudhakar),Rajesh Reddy (Sudhakar),500000,0,1761700,,Partner / investor (money in)
+6,2026-02-20,Sudhakar Reddy,Sudhakar Reddy,183000,0,1944700,,Partner / investor (money in)
+6,2026-02-20,Sandeep / AE land,Sandeep / Srinivas Goud,0,1750000,194700,,Land payments
+6,2026-02-20,Sandeep Chiranjeevi land,Sandeep / Srinivas Goud,0,19000,175700,,Land payments
+6,2026-02-20,MRN Reddy,MRN Reddy,5000,0,180700,,Partner / investor (money in)
+6,2026-02-23,Babji,Babji,10000,0,190700,,Partner / investor (money in)
+6,2026-02-23,MRN Reddy,MRN Reddy,25000,0,215700,,Partner / investor (money in)
+6,2026-02-23,Vijay land (development),Vijay & Praveen (Santhebullu),0,100000,115700,,Land payments
+6,2026-02-26,Sudhakar Reddy,Sudhakar Reddy,20000,0,135700,,Partner / investor (money in)
+6,2026-03-06,Veera Reddy,Veera Reddy,0,10000,125700,,Land payments
+6,2026-03-06,Anantha Ramulu Goud,Anantha Ramulu Goud,0,50000,75700,,Land payments
+7,2026-03-09,Sandeep salt,Sandeep / Srinivas Goud,0,2000,73700,,Land payments
+7,2026-03-09,Sudhakar Reddy,Sudhakar Reddy,50000,0,123700,,Partner / investor (money in)
+7,2026-03-09,G.J.R,GJR (Jagan Reddy),50000,0,173700,,Partner / investor (money in)
+7,2026-03-09,Siddharth Reddy,Siddharth Reddy,50000,0,223700,,Partner / investor (money in)
+7,2026-03-09,S. Sudharshan Reddy,Sudharshan Reddy,250000,0,473700,,Partner / investor (money in)
+7,2026-03-09,Sandeep amount,Sandeep / Srinivas Goud,0,100,473600,,Land payments
+7,2026-03-10,Siddharth Reddy,Siddharth Reddy,70000,0,543600,,Partner / investor (money in)
+7,2026-03-10,G.J.R,GJR (Jagan Reddy),30000,0,573600,,Partner / investor (money in)
+7,2026-03-10,Sri Sailam,Srisailam Sir (MRO),40000,0,613600,,Partner / investor (money in)
+7,2026-03-10,S. Sudharshan Reddy,Sudharshan Reddy,50000,0,663600,,Partner / investor (money in)
+7,2026-03-10,Expenses 26/02/26 to 10/03/26 (MRNR),MRN Reddy - expenses,0,68245,595355,,Expenses
+7,2026-03-10,M.R.N Reddy,MRN Reddy,58245,0,653600,,Partner / investor (money in)
+7,2026-03-12,M.R.N Reddy,MRN Reddy,30000,0,683600,,Partner / investor (money in)
+7,2026-03-12,Akula Anil - 2 AE development,Akula Anil,0,250000,433600,"Read as 2,50,000 to match page total and Akula Anil ledger",Land payments
+7,2026-03-13,Sandeep,Sandeep / Srinivas Goud,0,20000,413600,"Read as 20,000 to match page total",Land payments
+7,2026-03-16,Sudharshan Reddy,Sudharshan Reddy,100000,0,513600,,Partner / investor (money in)
+7,2026-03-18,Sudharshan Reddy,Sudharshan Reddy,70000,0,583600,,Partner / investor (money in)
+7,2026-03-18,Srinivas Goud (Sandeep Goud),Sandeep / Srinivas Goud,0,200000,383600,,Land payments
+7,2026-03-23,Srisailam,Srisailam Sir (MRO),50000,0,433600,,Partner / investor (money in)
+8,2026-03-25,Sandeep (Srinivas Goud),Sandeep / Srinivas Goud,0,50000,383600,,Land payments
+8,2026-03-25,Ramchander,Ramchander,0,10000,373600,,Land payments
+8,2026-04-01,Srinivas Goud (Sandeep Goud),Sandeep / Srinivas Goud,0,50000,323600,,Land payments
+8,2026-04-01,Siddharth Reddy,Siddharth Reddy,100000,0,423600,,Partner / investor (money in)
+8,2026-04-01,Ramu P.P.V.M.S,Ramu PPVMS,79500,0,503100,,Partner / investor (money in)
+8,2026-04-01,Prabhakar Goud,Prabhakar Goud (Srisailam / Mallikarjun),0,79500,423600,,Land payments
+8,2026-04-01,Anantha Ramulu Goud,Anantha Ramulu Goud,0,200000,223600,,Land payments
+8,2026-04-09,Sandeep Goud,Sandeep / Srinivas Goud,0,200000,23600,,Land payments
+8,2026-04-09,Raja Shekar,Rajashekar Reddy,500000,0,523600,,Partner / investor (money in)
+8,2026-04-09,Veera Reddy,Veera Reddy,0,250000,273600,,Land payments
+8,2026-04-09,Narsimha Reddy,Narsimha Reddy,100000,0,373600,,Partner / investor (money in)
+8,2026-04-09,M RN Reddy,MRN Reddy,50000,0,423600,,Partner / investor (money in)
+8,2026-04-09,Prabhakar Goud,Prabhakar Goud (Srisailam / Mallikarjun),0,120500,303100,,Land payments
+8,2026-04-09,Suresh Saloni,Other,0,2500,300600,,Expenses
+8,2026-04-16,Veera Reddy,Veera Reddy,0,200000,100600,,Land payments
+8,2026-04-16,Sudhakar Reddy,Sudhakar Reddy,37000,0,137600,,Partner / investor (money in)
+8,2026-04-16,M RN Reddy,MRN Reddy,50000,0,187600,,Partner / investor (money in)
+8,2026-04-16,Ramu PPVMS,Ramu PPVMS,42370,0,229970,,Partner / investor (money in)
+8,2026-04-18,TTD,Travel / TTD,0,5500,224470,,Expenses
+9,2026-04-21,Advocate (Mani Reddy),Legal / advocate,0,50000,174470,"Read as 50,000 to match page total",Permissions & fees
+9,2026-04-21,Adv 13 GTS Srikanth,Srikanth & Mallesh,0,20000,154470,,Land payments
+9,2026-04-21,M RN Reddy,MRN Reddy,10000,0,164470,,Partner / investor (money in)
+9,2026-04-22,Anjaneyulu (Malkapur),Anjaneyulu,0,10000,154470,,Land payments
+9,2026-04-22,Ramu PPVMS,Ramu PPVMS,100000,0,254470,,Partner / investor (money in)
+9,2026-04-22,"Veera Reddy (40,000 + 10,000 Tr cash)",Veera Reddy,0,50000,204470,,Land payments
+9,2026-04-23,Ramu PPVMS,Ramu PPVMS,250000,0,454470,,Partner / investor (money in)
+9,2026-04-25,Ramu PPVMS,Ramu PPVMS,20000,0,474470,,Partner / investor (money in)
+9,2026-04-25,Cash counting machine,Office expenses,0,1500,472970,,Expenses
+9,2026-04-30,Exp M.R.N Reddy,MRN Reddy - expenses,0,55133,417837,,Expenses
+9,2026-05-02,Sudharshan Reddy,Sudharshan Reddy,30000,0,447837,,Partner / investor (money in)
+9,2026-05-02,13 GTS payment (Mallesh),Srikanth & Mallesh,0,305000,142837,,Land payments
+9,2026-05-02,Sandeep Chala,Sandeep / Srinivas Goud,0,7500,135337,,Land payments
+9,2026-05-10,Babji,Babji,570000,0,705337,,Partner / investor (money in)
+9,2026-05-11,Akula Anil,Akula Anil,0,100000,605337,,Land payments
+9,2026-05-11,G.J.R,GJR (Jagan Reddy),58500,0,663837,,Partner / investor (money in)
+9,2026-05-14,Srinivas Goud,Sandeep / Srinivas Goud,0,200000,463837,,Land payments
+9,2026-05-19,Srisailam Sir (MRO),Srisailam Sir (MRO),160000,0,623837,,Partner / investor (money in)
+9,2026-05-19,Nala Anil land,Other land,0,15300,608537,,Land payments
+10,2026-05-19,Babji,Babji,200000,0,808537,,Partner / investor (money in)
+10,2026-05-20,Akula Anil,Akula Anil,0,550000,258537,,Land payments
+10,2026-05-20,Sandeep Goud,Sandeep / Srinivas Goud,0,200000,58537,,Land payments
+10,2026-05-20,(name unclear),Sandeep / Srinivas Goud,0,15000,43537,Particulars unclear - check book,Land payments
+10,2026-05-22,Anil development agreement,Akula Anil,0,200,43337,,Land payments
+10,2026-05-22,Srikanth land,Srikanth & Mallesh,0,40000,3337,,Land payments
+10,2026-05-23,Akula Anil's Ravinder Reddy commission,Akula Anil,0,50000,-46663,,Land payments
+10,2026-05-27,Babji,Babji,270000,0,223337,"Written beside the ""Sandeep"" line; Babji ledger shows 2,70,000 on 27/5/26",Partner / investor (money in)
+10,2026-05-27,Sandeep Goud,Sandeep / Srinivas Goud,0,150000,73337,,Land payments
+10,2026-05-27,Babji,Babji,20000,0,93337,,Partner / investor (money in)
+10,2026-06-15,Akula Anil,Akula Anil,0,100000,-6663,,Land payments
+10,2026-06-25,Rohith Bomma,Bomma Rohith,300000,0,293337,,Partner / investor (money in)
+10,2026-06-25,Sandeep Goud,Sandeep / Srinivas Goud,0,250000,43337,,Land payments
+10,2026-06-25,Ajai advance,Ajay,50000,0,93337,"In received column, but not on Ajay's page or in his 23.27 lakh on the partner slip - check",Partner / investor (money in)
+10,2026-06-25,Narayana,Narayana,0,40000,53337,,Expenses
+10,2026-06-29,Akula Anil,Akula Anil,0,50000,3337,,Land payments
+10,2026-07-01,Books,Office expenses,0,150,3187,,Expenses
+11,2026-07-02,Anantha Ramulu Goud,Anantha Ramulu Goud,0,800000,-796813,Worked out from page total,Land payments
+11,2026-07-02,Babji,Babji,500000,0,-296813,"Babji ledger writes 50,00,000 - likely 5,00,000",Partner / investor (money in)
+11,2026-07-02,Rikwitha,Rikwitha,300000,0,3187,,Partner / investor (money in)
+11,2026-07-07,Veera Reddy,Veera Reddy,0,10000,-6813,,Land payments
+11,2026-07-07,Rikwitha,Rikwitha,200000,0,193187,,Partner / investor (money in)
+11,2026-07-07,Ramu,Ramu PPVMS,200000,0,393187,,Partner / investor (money in)
+11,2026-07-09,Veera Reddy,Veera Reddy,0,20000,373187,,Land payments
+11,2026-07-10,Surpanch Anil,Surpanch Anil,0,100000,273187,,Land payments
+11,2026-07-10,Exp. Raju Chenna,Other expenses,0,61568,211619,,Expenses
+11,2026-07-10,MRN Reddy,MRN Reddy,54426,0,266045,,Partner / investor (money in)
+11,2026-07-10,TTD flight tickets,Travel / TTD,0,20000,246045,,Expenses
+12,2026-07-13,Narayana,Narayana,0,10000,236045,No date written; taken from next line,Expenses
+12,2026-07-13,TTD exp (PhonePe),Travel / TTD,0,11330,224715,,Expenses
+12,2026-07-13,TTD exp cash,Travel / TTD,0,1500,223215,,Expenses
+12,2026-07-13,Srisailam commission + survey,Srisailam (misc),0,7250,215965,,Expenses
+12,2026-07-13,Bomma Rohith,Bomma Rohith,50000,0,265965,,Partner / investor (money in)
+12,2026-07-16,Eshwar (Nagesh),Eshwar,0,240000,25965,,Land payments
+12,2026-07-16,Babji,Babji,250000,0,275965,,Partner / investor (money in)
+12,2026-07-17,Gangubai advance,Gangubai,0,10000,265965,,Land payments
+12,2026-07-20,Eshwar sister,Eshwar sister(s),0,10000,255965,,Land payments
+12,2026-07-20,SMR,SMR (Charan / Suresh / Sangam Sir),900000,0,1155965,,Partner / investor (money in)
+12,2026-07-22,Elizabeth,Elizabeth,0,50000,1105965,,Land payments
+12,2026-07-23,Sandeep,Sandeep / Srinivas Goud,0,10000,1095965,,Land payments
+12,2026-07-24,Eshwar (Kittu),Eshwar,0,2000,1093965,,Land payments
+12,2026-07-24,Anjaneyulu,Anjaneyulu,0,10000,1083965,,Land payments
+12,2026-07-27,Anantha Ramulu Goud,Anantha Ramulu Goud,0,500000,583965,,Land payments
+12,2026-07-27,"32 hrs drone, 09 hrs JCB (Mallesh)",Site expenses,0,3450,580515,,Expenses
+12,2026-07-30,Anjaneyulu advance land,Anjaneyulu,0,10000,570515,,Land payments
+12,2026-08-02,Srikanth land,Srikanth & Mallesh,0,10000,560515,,Land payments
+12,2026-08-04,Eshwar land,Eshwar,0,50000,510515,,Land payments
+13,2026-08-12,Elizabeth,Elizabeth,0,10000,500515,,Land payments
+13,2026-08-13,Srinivas Goud,Sandeep / Srinivas Goud,0,10000,490515,,Land payments
+13,2026-08-20,Babji,Babji,140000,0,630515,,Partner / investor (money in)
+13,2026-08-20,Anantha Ramulu Goud,Anantha Ramulu Goud,0,150000,480515,,Land payments
+13,2026-08-20,Shanker material (Raju),Site expenses,0,5000,475515,,Expenses
+13,2026-08-24,Babji,Babji,300000,0,775515,,Partner / investor (money in)
+13,2026-08-29,Eshwar,Eshwar,0,50000,725515,,Land payments
+13,2026-08-31,Srinivas Goud 4 (Sandeep),Sandeep / Srinivas Goud,0,250000,475515,,Land payments
+13,2026-08-31,Sudhakar Reddy,Sudhakar Reddy,500000,0,975515,,Partner / investor (money in)
+13,2026-09-01,Anantha Ramulu Goud,Anantha Ramulu Goud,0,400000,575515,,Land payments
+13,2026-09-02,M.R.N Reddy exp,MRN Reddy - expenses,0,15000,560515,,Expenses
+13,2026-09-02,Ramchander 2 GTS,Ramchander,0,50000,510515,,Land payments
+13,2026-09-04,Veera Reddy,Veera Reddy,0,10000,500515,,Land payments
+13,2026-09-04,Sudhakar Reddy,Sudhakar Reddy,70000,0,570515,,Partner / investor (money in)
+13,2026-09-04,"Babji (30,000 + 10,000)",Babji,40000,0,610515,,Partner / investor (money in)
+13,2026-09-04,Sudhakar Reddy,Sudhakar Reddy,30000,0,640515,,Partner / investor (money in)
+13,2026-09-04,M.R.N Reddy exp,MRN Reddy - expenses,0,32000,608515,,Expenses
+13,2026-09-07,Permission - Babji,Babji,538417,0,1146932,,Partner / investor (money in)
+13,2026-09-07,Permission - Rikwitha,Rikwitha,400000,0,1546932,,Partner / investor (money in)
+14,2026-09-07,Permission HMDA,HMDA / permissions,0,936917,610015,,Permissions & fees
+14,2026-09-07,Permission HMDA,HMDA / permissions,0,500,609515,,Permissions & fees
+14,2026-09-07,Permission HMDA,HMDA / permissions,0,1000,608515,,Permissions & fees
+14,2026-09-09,Preetham Eshwar,Eshwar,0,10000,598515,,Land payments
+14,2026-09-09,Exp MRNR,MRN Reddy - expenses,0,40000,558515,,Expenses
+14,2026-09-15,Sudhakar Reddy,Sudhakar Reddy,200000,0,758515,,Partner / investor (money in)
+14,2026-09-15,Veera Reddy,Veera Reddy,0,100000,658515,,Land payments
+14,2026-09-17,M.R.N Reddy exp,MRN Reddy - expenses,0,7000,651515,,Expenses
+14,2026-09-18,Manoj HMDA,HMDA / permissions,0,2000,649515,,Permissions & fees
+14,2026-09-18,Sudhakar,Sudhakar Reddy,200000,0,849515,,Partner / investor (money in)
+14,2026-09-18,Vijay land,Vijay & Praveen (Santhebullu),0,100000,749515,,Land payments
+14,2026-09-19,P.D.PDA club advance,Other,0,1000,748515,,Expenses
+14,2026-09-22,Anil (SP),Surpanch Anil,0,90000,658515,"""SP"" read as Surpanch",Land payments
+14,2026-09-22,Gangubai,Gangubai,0,52000,606515,,Land payments
+14,2026-09-22,Babji,Babji,20000,0,626515,,Partner / investor (money in)
+14,2026-09-23,Gangubai registration,Gangubai,0,268000,358515,,Land payments
+14,2026-09-23,Sudhakar Reddy,Sudhakar Reddy,500000,0,858515,,Partner / investor (money in)
+14,2026-09-23,Sandeep (Narsimlu),Sandeep / Srinivas Goud,0,200000,658515,,Land payments
+14,2026-09-23,Srinivas Goud (Sandeep),Sandeep / Srinivas Goud,0,80000,578515,,Land payments
+15,2026-09-23,Ajai,Ajay,100000,0,678515,,Partner / investor (money in)
+15,2026-09-23,M.R.N Reddy exp,MRN Reddy - expenses,0,100000,578515,,Expenses
+15,2026-09-23,Rikwitha,Rikwitha,250000,0,828515,,Partner / investor (money in)
+15,2026-09-23,Registration slips Gangubai,Gangubai,0,200,828315,,Land payments
+15,2026-09-25,Anantha Ramulu Goud,Anantha Ramulu Goud,0,150000,678315,,Land payments
+15,2026-09-25,Eshwar land,Eshwar,0,500000,178315,,Land payments
+15,2026-09-26,RERA fee,RERA,0,11600,166715,"Read as 11,600 to match page total - could be 18,600",Permissions & fees
+15,2026-09-26,Eshwar sister,Eshwar sister(s),0,5000,161715,,Land payments
+15,2026-09-26,Sudhakar Reddy,Sudhakar Reddy,500000,0,661715,,Partner / investor (money in)
+15,2026-09-29,RERA Venkat,RERA,0,4500,657215,,Permissions & fees
+15,2026-09-29,Elizabeth,Elizabeth,0,5000,652215,,Land payments
+15,2026-09-29,Sandeep Goud (registration),Sandeep / Srinivas Goud,0,4500,647715,,Land payments
+15,2026-09-29,Sudhakar Reddy,Sudhakar Reddy,100000,0,747715,,Partner / investor (money in)
+15,2026-10-05,Sandeep Goud self,Sandeep / Srinivas Goud,0,10000,737715,,Land payments
+15,2026-10-06,Sandeep Goud (Narsimlu),Sandeep / Srinivas Goud,0,240000,497715,,Land payments
+15,2026-10-06,Rikwitha,Rikwitha,169400,0,667115,,Partner / investor (money in)
+15,2026-10-06,RERA Venkat,RERA,0,2500,664615,,Permissions & fees
+15,2026-10-06,Ajai,Ajay,300000,0,964615,,Partner / investor (money in)
+15,2026-10-06,Eshwar Tr,Eshwar,0,300000,664615,,Land payments
+16,2026-10-08,Niradi Mallesh,Srikanth & Mallesh,0,5000,659615,,Land payments
+16,2026-10-11,Eshwar sister,Eshwar sister(s),0,150000,509615,,Land payments
+16,2026-10-11,Sudhakar Reddy,Sudhakar Reddy,200000,0,709615,,Partner / investor (money in)
+16,2026-10-12,Mallesh Niradi,Srikanth & Mallesh,0,5000,704615,,Land payments
+16,2026-10-12,Sathaiah,Other,0,50000,654615,,Expenses
+16,2026-10-13,Surpanch,Surpanch Anil,0,100000,554615,,Land payments
+16,2026-10-14,Srinivas Goud,Sandeep / Srinivas Goud,0,400000,154615,,Land payments
+16,2026-10-14,Babji cash,Babji,500000,0,654615,,Partner / investor (money in)
+16,2026-10-14,Sudhakar Reddy,Sudhakar Reddy,200000,0,854615,,Partner / investor (money in)
+16,2026-10-16,Anantha Ramulu Goud,Anantha Ramulu Goud,0,93700,760915,,Land payments
+16,2026-10-16,Srisailam,Srisailam (misc),0,5000,755915,,Expenses
+16,2026-10-16,Veeresh,Other,0,5000,750915,,Expenses
+16,2026-10-17,Srisailam,Srisailam (misc),0,5000,745915,,Expenses
+16,2026-10-19,Narayana,Narayana,0,5000,740915,,Expenses
+16,2026-10-19,Babji (HMDA) & pipes,Babji (HMDA pass-through),2328884,0,3069799,Same amount paid out on the next line (pass-through),Other money in
+16,2026-10-19,Babji - HMDA & water pipes,HMDA / permissions,0,2328884,740915,"Ledger page 56: HMDA & water pipes 23,28,884",Permissions & fees
+16,2026-10-23,Sandeep (Nagesh land),Sandeep / Srinivas Goud,0,20000,720915,,Land payments
+16,2026-10-26,"Water, oil",Site expenses,0,180,720735,,Expenses
+16,2026-10-26,Veera Reddy,Veera Reddy,0,20000,700735,,Land payments
+17,2026-10-26,Nagesh (road 50 ft),Other,0,20000,680735,"Possible duplicate: Veera Reddy ledger has one 20,000 on 26/10/26 marked ""Nagesh""",Expenses
+17,2026-10-26,MRN Reddy exp,MRN Reddy - expenses,0,15000,665735,,Expenses
+17,2026-10-27,MRN Reddy exp,MRN Reddy - expenses,0,6000,659735,,Expenses
+17,2026-10-27,Veeresh chicken + diesel,Site expenses,0,600,659135,,Expenses
+17,2026-10-29,Ajai,Ajay,500000,0,1159135,,Partner / investor (money in)
+17,2026-10-29,Eshwar sisters (2),Eshwar sister(s),0,340000,819135,,Land payments
+17,2026-10-29,Sandeep Goud (A/c),Sandeep / Srinivas Goud,0,24000,795135,,Land payments
+17,2026-10-30,Babji Int,Babji (Int),1000000,0,1795135,"""Int"" may mean interest - not in Babji ledger",Other money in
+17,2026-10-30,Surpanch (Anil),Surpanch Anil,0,25000,1770135,,Land payments
+17,2026-10-31,Prabhakar Goud,Prabhakar Goud (Srisailam / Mallikarjun),0,350000,1420135,,Land payments
+17,2026-11-02,Ajai,Ajay,425000,0,1845135,,Partner / investor (money in)
+17,2026-11-02,Mallesh 2 times soft,Site expenses,0,100,1845035,,Expenses
+17,2026-11-03,Ajai,Ajay,25000,0,1870035,,Partner / investor (money in)
+17,2026-11-03,MRN Reddy exp,MRN Reddy - expenses,0,75800,1794235,,Expenses
+17,2026-11-03,MRN Reddy exp,MRN Reddy - expenses,0,31000,1763235,,Expenses
+17,2026-11-03,MRN Reddy exp,MRN Reddy - expenses,0,10000,1753235,,Expenses
+17,2026-11-03,G Vittal,Golla Vittal,0,50000,1703235,,Land payments
+17,2026-11-04,Mallesh 13 GTS,Srikanth & Mallesh,0,130000,1573235,,Land payments
+17,2026-11-04,Shanker G.S.P,Other,0,50000,1523235,"Srikanth & Mallesh ledger has a 50,000 on 4/11/26 - may be this",Expenses
+18,2026-11-04,Narayana,Narayana,0,5000,1518235,,Expenses
+18,2026-11-05,"Mallesh cheque 3rd, 13 GTS",Srikanth & Mallesh,0,130000,1388235,"Possible duplicate of 4/11/26 Mallesh 13 GTS 1,30,000 - ledger shows it once",Land payments
+18,2026-11-05,"MRN Reddy (steel, cement)",MRN Reddy - expenses,0,40000,1348235,,Expenses
+18,2026-11-05,Exp Srisailam sir,Srisailam (misc),0,15000,1333235,"Read as 15,000 to match the page total",Expenses
+18,2026-11-05,M.R.N Reddy (registration),MRN Reddy - expenses,0,35000,1298235,,Expenses
+18,2026-11-06,Vittal G 8 GTS registration,Golla Vittal,0,100000,1198235,,Land payments
+18,2026-11-06,Sudhakar Reddy Int,Sudhakar Reddy (Int),500000,0,1698235,"""Int"" may mean interest - not in Sudhakar ledger",Other money in
+18,2026-11-06,Elizabeth,Elizabeth,0,45000,1653235,,Land payments
+18,2026-11-06,Ramchander,Ramchander,0,50000,1603235,,Land payments
+18,2026-11-06,Gangubai 13 GTS,Gangubai,0,120000,1483235,,Land payments
+18,2026-11-06,Anil (Surpanch) 5 GTS,Surpanch Anil,0,360000,1123235,,Land payments
+18,2026-11-06,MRN Reddy exp,MRN Reddy - expenses,0,5000,1118235,,Expenses
+18,2026-11-10,Mallesh (pipes & sheets),Site expenses,0,1000,1117235,,Expenses
+18,2026-11-10,MRN Reddy,MRN Reddy - expenses,0,5000,1112235,,Expenses
+18,2026-11-10,"Bags, cash bags",Office expenses,0,130,1112105,,Expenses
+18,2026-11-12,Mallesh (pipes & sheets),Site expenses,0,1200,1110905,,Expenses
+18,2026-11-12,Eshwar sister,Eshwar sister(s),0,170000,940905,,Land payments
+18,2026-11-12,M.R.N Reddy exp (Srisailam sir),MRN Reddy - expenses,0,30000,910905,,Expenses
+18,2026-11-13,Plot 65,Plot sale - Plot 65,150000,0,1060905,,Other money in
+19,2026-11-13,Ajai,Ajay,170000,0,1230905,,Partner / investor (money in)
+19,2026-11-14,Key chains & bags,Office expenses,0,370,1230535,,Expenses
+19,2026-11-14,Narayana,Narayana,0,1500,1229035,,Expenses
+19,2026-11-14,Veeresh (hospital exp),Other,0,5000,1224035,,Expenses
+19,2026-11-14,Sangam Sir (Ravi Sir),SMR (Charan / Suresh / Sangam Sir),0,20000,1204035,"SMR ledger: 14/11/26 SMR-Ravi 20,000",Partner / investor (money in)
+19,2026-11-14,Ramu PPVMS (American),Ramu PPVMS,0,50000,1154035,,Partner / investor (money in)
+19,2026-11-16,Robert (2 GTS) registration,Robert P,0,110000,1044035,,Land payments
+19,2026-11-16,Srisailam (member),Srisailam (misc),0,3000,1041035,,Expenses
+19,2026-11-16,Panchayathi secretary,Other,0,20000,1021035,,Expenses
+19,2026-11-17,Chains,Office expenses,0,920,1020115,,Expenses
+19,2026-11-17,Tables,Office expenses,0,940,1019175,,Expenses
+19,2026-11-17,Veera Reddy,Veera Reddy,0,10000,1009175,,Land payments
+19,2026-11-19,Gangubai,Gangubai,0,60000,949175,"Read as 60,000 to match the page total",Land payments
+19,2026-11-19,M.R.N Reddy exp,MRN Reddy - expenses,0,14000,935175,,Expenses
+19,2026-11-19,Narayana,Narayana,0,2000,933175,,Expenses
+19,2026-11-20,Plot No 65,Plot sale - Plot 65,160000,0,1093175,,Other money in
+19,2026-11-20,Rathnam (13 GTS),Other land,0,3000,1090175,,Land payments
+19,2026-11-21,Ajai cheque,Ajay,217000,0,1307175,,Partner / investor (money in)
+19,2026-11-21,Ajai cash,Ajay,250000,0,1557175,,Partner / investor (money in)
+20,2026-11-21,Srinivas Goud - 4,Sandeep / Srinivas Goud,0,217000,1340175,,Land payments
+20,2026-11-21,Exp Srisailam sir,Srisailam (misc),0,1200,1338975,,Expenses
+20,2026-11-21,"Shawls, chocolates etc",Office expenses,0,720,1338255,,Expenses
+20,2026-11-21,Srikanth & Mallesh,Srikanth & Mallesh,0,20000,1318255,,Land payments
+20,2026-11-21,Veera Reddy,Veera Reddy,0,10000,1308255,,Land payments
+20,2026-11-21,Srinivas Goud (Sandeep cash),Sandeep / Srinivas Goud,0,175000,1133255,,Land payments
+20,2026-11-21,Narayana,Narayana,0,3000,1130255,,Expenses
+20,2026-11-24,Babji,Babji,0,80000,1050255,Paid to Babji,Partner / investor (money in)
+20,2026-11-24,Guntas payment,Other land,0,465000,585255,,Land payments
+20,2026-11-24,Veeresh (9.9.26),Other,0,15000,570255,,Expenses
+20,2026-11-24,MRN Reddy exp,MRN Reddy - expenses,0,200000,370255,,Expenses
+20,2026-11-24,MRN Reddy self,MRN Reddy,0,100000,270255,Paid to MRN Reddy himself,Partner / investor (money in)
+20,2026-11-24,MRN Reddy exp,MRN Reddy - expenses,0,5000,265255,,Expenses
+20,2026-11-26,Cheque book,Office expenses,0,350,264905,,Expenses
+20,2026-11-22,Sandeep Tr Ajai,Sandeep / Srinivas Goud,0,25000,239905,,Land payments
+20,2026-11-23,Sandeep Tr Ajai,Sandeep / Srinivas Goud,0,15000,224905,,Land payments
+20,2026-11-26,Ajai Tr,Ajay,40000,0,264905,,Partner / investor (money in)
+20,2026-11-26,Ajai cash,Ajay,150000,0,414905,,Partner / investor (money in)
+20,2026-11-26,MRN Reddy exp,MRN Reddy - expenses,0,10000,404905,,Expenses
+21,2026-11-27,Panchayathi secretary,Other,0,10000,394905,,Expenses
+21,2026-11-27,G.T.K (name unclear),Other,0,50000,344905,Particulars hard to read,Expenses
+21,2026-11-27,Eshwar (brother Krishna),Eshwar,0,10000,334905,,Land payments
+21,2026-11-27,Sandeep (Srinivas Goud),Sandeep / Srinivas Goud,0,250000,84905,,Land payments
+21,2026-11-28,Harishankar land,Harishankar Goud,0,20000,64905,,Land payments
+21,2026-11-28,Karkash gift,Other,0,1000,63905,,Expenses
+21,2026-11-30,Mallesh,Site expenses,0,3000,60905,,Expenses
+21,2026-11-30,Small locker,Office expenses,0,100,60805,,Expenses
+21,2026-12-01,M.R.N Reddy exp,MRN Reddy - expenses,0,5000,55805,,Expenses
+21,2026-12-01,Mallesh (2 times),Site expenses,0,100,55705,,Expenses
+21,2026-12-02,Sandeep land,Sandeep / Srinivas Goud,0,10000,45705,,Land payments
+21,2026-12-02,Sudhakar Reddy (Int),Sudhakar Reddy (Int),150000,0,195705,,Other money in
+21,2026-12-07,Mallesh,Srikanth & Mallesh,0,20000,175705,Assumed land payment - could be site work,Land payments
+21,2026-12-07,Surpanch (27-11-26),Surpanch Anil,0,50000,125705,,Land payments
+21,2026-12-08,Srisailam (65 plot),Srisailam (misc),0,2000,123705,,Expenses
+21,2026-12-09,Narayana,Narayana,0,2000,121705,,Expenses
+21,2026-12-09,Narsimlu,P Narsimlu,0,40000,81705,,Land payments
+21,2026-12-09,Raju (Sandeep's uncle),Sandeep / Srinivas Goud,0,10000,71705,,Land payments
+21,2026-12-09,Sandeep,Sandeep / Srinivas Goud,0,1000,70705,,Land payments
+22,2026-12-10,Vastu Yadagiri,Other,0,10000,60705,,Expenses
+22,2026-12-10,Eshwar,Eshwar,0,20000,40705,,Land payments
+22,2026-12-10,Gas cylinder etc,Site expenses,0,220,40485,,Expenses
